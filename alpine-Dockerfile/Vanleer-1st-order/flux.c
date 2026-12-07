@@ -35,7 +35,7 @@
         return result;
         }
 	/*Van Leer Flux*/
-	static inline void vanleer(float U, float a, float *Z1, float *Z2){
+	static inline void vanleer_weights(float U, float a, float *Z1, float *Z2){
 	float M  = U / a;
 	float Mc = 0.5f*(fabsf(M + 1.0f) - fabsf(M - 1.0f));   /* = clamp(M, -1, 1) */
 	float t  = 1.0f - Mc*Mc;
@@ -134,8 +134,8 @@ float *restrict momentum_Y,float *restrict h,const int type,int type_limiter,int
 						vanleer_weights(u_l, a_l, &Z1l, &Z2l);
 						vanleer_weights(u_r, a_r, &Z1r, &Z2r);
 						float Z3r = Z1r - 1.0f;
-						mass_F[index]       = mass_left * Z1l + mass_l * Z2l - mass_right * Z3r - mass_r * Z2r;
-						momentum_F_X[index] = mom_left_X * Z1l + mass_l * u_l * Z2l - mom_right_X*Z3r - mass_r*u_r * Z2r;
+						mass_F[index] = mass_left * Z1l + mass_l * Z2l - mass_right * Z3r - mass_r * Z2r;
+						momentum_F_X[index] = mom_left_X * Z1l + mass_l * u_l * Z2l - mom_right_X * Z3r - mass_r * u_r * Z2r;
 						momentum_F_Y[index] = mom_left_Y * Z1l + mass_l * v_l * Z2l - mom_right_Y * Z3r - mass_r * v_r * Z2r; 
 					}else{
 						float S_L = fabsf(u_l) + a_l;
@@ -225,7 +225,15 @@ float *restrict momentum_Y,float *restrict h,const int type,int type_limiter,int
                                 		momentum_G_X[index] = (S2*mom_Bottom_X - S1*mom_Top_X)/(S2-S1) + S1*S2*(mass_T * u_T - mass_B * u_B)/(S2-S1);
 						momentum_G_Y[index] = (S2*mom_Bottom_Y - S1*mom_Top_Y)/(S2-S1) + S1*S2*(mass_T * v_T - mass_B * v_B)/(S2-S1);
 					}
-				}else{
+				}else if (type == FLUX_VANLEER){
+                                                float Z1b, Z2b, Z1t, Z2t;
+                                                vanleer_weights(v_B, a_B, &Z1b, &Z2b);
+                                                vanleer_weights(v_T, a_T, &Z1t, &Z2t);
+                                                float Z3t = Z1t - 1.0f;
+                                                mass_G[index] = mass_Bottom * Z1b + mass_B * Z2b - mass_Top * Z3t - mass_T * Z2t;
+                                                momentum_G_X[index] = mom_Bottom_X * Z1b + mass_B * u_B * Z2b - mom_Top_X * Z3t - mass_T * u_T * Z2t;
+                                                momentum_G_Y[index] = mom_Bottom_Y * Z1b + mass_B * v_B * Z2b - mom_Top_Y * Z3t - mass_T * v_T * Z2t; 
+                                }else{
 					float S_B = fabsf(v_B) + a_B;
                                 	float S_T = fabsf(v_T) + a_T;
                                 	float S;
@@ -243,6 +251,7 @@ float *restrict momentum_Y,float *restrict h,const int type,int type_limiter,int
         		}
 		}
 }
+
 /*		#pragma omp for
 		//Y direction flux
 		for (int i = 0; i < NX+2; i++){
