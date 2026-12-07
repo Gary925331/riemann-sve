@@ -1,0 +1,315 @@
+# started on Fri Nov 27 16:34:34 2026
+
+
+ Performance counter stats for './main' (3 runs):
+
+    20,901,535,130      cpu_core/BR_INST_RETIRED.ALL_BRANCHES/ #      0.0 %  tma_other_light_ops      ( +-  0.17% )  (4.45%)
+                 0      cpu_core/INT_VEC_RETIRED.ADD_256/                                        (6.67%)
+    71,717,152,941      cpu_core/EXE_ACTIVITY.1_PORTS_UTIL/ #     20.5 %  tma_ports_utilization    ( +-  0.11% )  (8.89%)
+ 3,142,123,840,899      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.42% )  (8.89%)
+   451,774,773,814      cpu_core/topdown-retiring/                                              ( +-  0.51% )  (8.89%)
+ 2,427,469,679,610      cpu_core/topdown-mem-bound/                                             ( +-  0.94% )  (8.89%)
+   110,902,531,190      cpu_core/topdown-bad-spec/                                              ( +-  0.42% )  (8.89%)
+   127,320,158,438      cpu_core/topdown-heavy-ops/                                             ( +-  3.10% )  (8.89%)
+   238,299,019,536      cpu_core/topdown-fe-bound/                                              ( +-  1.62% )  (8.89%)
+ 2,521,879,892,524      cpu_core/topdown-be-bound/                                              ( +-  0.26% )  (8.89%)
+   226,952,520,637      cpu_core/EXE_ACTIVITY.BOUND_ON_LOADS/                                        ( +-  1.07% )  (11.11%)
+     3,335,414,993      cpu_core/EXE_ACTIVITY.EXE_BOUND_0_PORTS/                                        ( +-  1.15% )  (13.34%)
+   365,786,651,097      cpu_core/CYCLE_ACTIVITY.STALLS_TOTAL/                                        ( +-  0.41% )  (15.56%)
+                 0      cpu_core/INT_VEC_RETIRED.VNNI_128/                                        (17.78%)
+   533,338,903,181      cpu_core/CPU_CLK_UNHALTED.THREAD/                                        ( +-  0.30% )  (20.00%)
+       412,888,958      cpu_core/ARITH.DIV_ACTIVE/                                              ( +-  0.29% )  (20.00%)
+                 6      cpu_core/UOPS_EXECUTED.X87/                                             ( +-105.56% )  (20.00%)
+                 0      cpu_core/INT_VEC_RETIRED.MUL_256/                                        (20.00%)
+    65,410,695,778      cpu_core/EXE_ACTIVITY.2_3_PORTS_UTIL/                                        ( +-  0.62% )  (17.78%)
+         7,994,081      cpu_core/FP_ARITH_INST_RETIRED.SCALAR/                                        ( +-  0.33% )  (17.78%)
+   379,260,755,788      cpu_core/UOPS_EXECUTED.THREAD/                                          ( +-  0.04% )  (17.78%)
+               453      cpu_core/INT_VEC_RETIRED.ADD_128/                                        ( +- 50.04% )  (17.78%)
+   196,984,315,720      cpu_core/MEM_UOP_RETIRED.ANY/                                           ( +-  0.03% )  (17.78%)
+   108,451,660,603      cpu_core/RS.EMPTY_RESOURCE/                                             ( +-  1.68% )  (17.78%)
+                 0      cpu_core/INT_VEC_RETIRED.VNNI_256/                                        (17.78%)
+       555,240,037      cpu_core/RESOURCE_STALLS.SCOREBOARD/                                        ( +-  0.88% )  (17.78%)
+    11,529,743,289      cpu_core/INST_RETIRED.MACRO_FUSED/                                        ( +-  0.02% )  (17.78%)
+    49,595,910,921      cpu_core/FP_ARITH_INST_RETIRED.VECTOR/                                        ( +-  0.23% )  (17.78%)
+ 3,147,305,860,615      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.45% )  (6.67%)
+   331,889,104,760      cpu_core/UOPS_ISSUED.ANY/                                               ( +-  0.04% )  (6.67%)
+   444,374,932,733      cpu_core/topdown-retiring/                                              ( +-  1.98% )  (6.67%)
+       200,173,716      cpu_core/UOPS_RETIRED.MS,cmask=1/ #      0.0 %  tma_ms                   ( +-  1.41% )  (6.67%)
+    98,741,168,720      cpu_core/topdown-bad-spec/                                              ( +-  0.45% )  (6.67%)
+   524,278,312,140      cpu_core/CPU_CLK_UNHALTED.DISTRIBUTED/                                        ( +-  0.44% )  (6.67%)
+   135,817,851,127      cpu_core/topdown-fetch-lat/                                             ( +-  0.45% )  (6.67%)
+       229,719,957      cpu_core/IDQ.MS_CYCLES_ANY/                                             ( +-  1.12% )  (6.67%)
+   328,433,034,393      cpu_core/UOPS_RETIRED.SLOTS/                                            ( +-  0.02% )  (6.67%)
+       276,020,798      cpu_core/INT_MISC.UOP_DROPPING/                                         ( +- 10.04% )  (6.67%)
+   201,662,664,235      cpu_core/topdown-fe-bound/                                              ( +-  1.78% )  (6.67%)
+ 2,575,455,326,404      cpu_core/topdown-be-bound/                                              ( +-  0.53% )  (6.67%)
+ 3,142,882,317,597      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.52% )  (2.22%)
+   331,032,383,731      cpu_core/UOPS_ISSUED.ANY/                                               ( +-  0.07% )  (2.22%)
+   373,832,931,447      cpu_core/topdown-retiring/                                              ( +-  0.88% )  (2.22%)
+        88,389,541      cpu_core/UOPS_RETIRED.MS,cmask=1,edge/ #      0.1 %  tma_ms_switches          ( +-  1.04% )  (2.22%)
+    41,078,576,154      cpu_core/topdown-bad-spec/                                              ( +-  9.64% )  (2.22%)
+    78,094,648,622      cpu_core/topdown-fetch-lat/                                             ( +-  4.94% )  (2.22%)
+   532,639,815,668      cpu_core/CPU_CLK_UNHALTED.THREAD/                                        ( +-  0.34% )  (2.22%)
+   327,622,842,265      cpu_core/UOPS_RETIRED.SLOTS/                                            ( +-  0.07% )  (2.22%)
+   131,545,762,043      cpu_core/topdown-fe-bound/                                              ( +-  3.36% )  (2.22%)
+       274,980,682      cpu_core/INT_MISC.UOP_DROPPING/                                         ( +- 13.32% )  (2.22%)
+ 2,690,948,261,307      cpu_core/topdown-be-bound/                                              ( +-  0.49% )  (2.22%)
+ 3,144,105,271,187      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.42% )  (2.22%)
+                 0      cpu_core/INT_VEC_RETIRED.ADD_256/ #      0.0 %  tma_int_operations       (2.22%)
+   369,894,737,772      cpu_core/topdown-retiring/                                              ( +-  0.42% )  (2.22%)
+    45,239,451,102      cpu_core/topdown-bad-spec/                                              ( +-  9.20% )  (2.22%)
+    61,671,487,243      cpu_core/topdown-heavy-ops/                                             ( +-  0.42% )  (2.22%)
+                 0      cpu_core/INT_VEC_RETIRED.VNNI_128/                                        (2.22%)
+                 0      cpu_core/INT_VEC_RETIRED.MUL_256/                                        (2.22%)
+                 0      cpu_core/INT_VEC_RETIRED.ADD_128/                                        (2.22%)
+                 0      cpu_core/INT_VEC_RETIRED.VNNI_256/                                        (2.22%)
+   131,549,884,763      cpu_core/topdown-fe-bound/                                              ( +-  2.72% )  (2.22%)
+ 2,683,814,776,376      cpu_core/topdown-be-bound/                                              ( +-  0.53% )  (2.22%)
+ 3,145,261,652,998      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.46% )  (2.22%)
+   374,179,273,831      cpu_core/topdown-retiring/                                              ( +-  1.56% )  (2.22%)
+    49,347,325,434      cpu_core/topdown-bad-spec/                                              ( +-  0.46% )  (2.22%)
+        16,845,879      cpu_core/BR_MISP_RETIRED.ALL_BRANCHES/ #      0.2 %  tma_other_mispredicts    ( +-  0.89% )  (2.22%)
+    24,670,879,408      cpu_core/topdown-br-mispredict/                                         ( +-  0.46% )  (2.22%)
+        10,962,413      cpu_core/MACHINE_CLEARS.COUNT/                                          ( +-  5.02% )  (2.22%)
+       270,932,915      cpu_core/INT_MISC.UOP_DROPPING/                                         ( +-  9.95% )  (2.22%)
+   127,535,192,987      cpu_core/topdown-fe-bound/                                              ( +-  6.60% )  (2.22%)
+        32,783,276      cpu_core/INT_MISC.CLEARS_COUNT/                                         ( +-  1.78% )  (2.22%)
+ 2,688,842,230,728      cpu_core/topdown-be-bound/                                              ( +-  0.32% )  (2.22%)
+ 3,146,445,139,243      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.42% )  (2.22%)
+     2,290,713,047      cpu_core/IDQ.MITE_CYCLES_ANY/    #      0.2 %  tma_mite                 ( +-  4.00% )  (2.22%)
+   378,405,216,130      cpu_core/topdown-retiring/                                              ( +-  1.27% )  (2.22%)
+    45,223,167,118      cpu_core/topdown-bad-spec/                                              ( +-  8.72% )  (2.22%)
+   524,125,448,703      cpu_core/CPU_CLK_UNHALTED.DISTRIBUTED/                                        ( +-  0.43% )  (2.22%)
+    74,096,858,892      cpu_core/topdown-fetch-lat/                                             ( +-  0.42% )  (2.22%)
+       269,219,638      cpu_core/INT_MISC.UOP_DROPPING/                                         ( +-  4.93% )  (2.22%)
+   127,544,529,425      cpu_core/topdown-fe-bound/                                              ( +-  2.93% )  (2.22%)
+       412,438,882      cpu_core/IDQ.MITE_CYCLES_OK/                                            ( +-  3.24% )  (2.22%)
+ 2,689,917,399,691      cpu_core/topdown-be-bound/                                              ( +-  0.55% )  (2.22%)
+ 3,146,601,113,746      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.34% )  (2.22%)
+   374,317,212,138      cpu_core/topdown-retiring/                                              ( +-  2.31% )  (2.22%)
+    41,143,764,355      cpu_core/topdown-bad-spec/                                              ( +-  9.89% )  (2.22%)
+    69,992,424,879      cpu_core/topdown-fetch-lat/                                             ( +-  5.98% )  (2.22%)
+   524,099,142,874      cpu_core/CPU_CLK_UNHALTED.DISTRIBUTED/                                        ( +-  0.35% )  (2.22%)
+    46,940,539,029      cpu_core/LSD.CYCLES_ACTIVE/      #      0.7 %  tma_lsd                  ( +-  0.41% )  (2.22%)
+    39,182,940,508      cpu_core/LSD.CYCLES_OK/                                                 ( +-  0.40% )  (2.22%)
+   127,549,115,835      cpu_core/topdown-fe-bound/                                              ( +-  3.00% )  (2.22%)
+       268,863,717      cpu_core/INT_MISC.UOP_DROPPING/                                         ( +-  7.24% )  (2.22%)
+ 2,690,000,749,122      cpu_core/topdown-be-bound/                                              ( +-  0.23% )  (2.22%)
+ 3,144,166,906,887      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.42% )  (2.22%)
+   378,128,621,727      cpu_core/topdown-retiring/                                              ( +-  1.24% )  (2.22%)
+    37,014,318,603      cpu_core/topdown-bad-spec/                                              ( +-  0.41% )  (2.22%)
+    53,486,866,835      cpu_core/topdown-heavy-ops/                                             ( +-  8.11% )  (2.22%)
+         8,006,487      cpu_core/FP_ARITH_INST_RETIRED.SCALAR/ #     13.4 %  tma_fp_arith             ( +-  0.15% )  (2.22%)
+                 0      cpu_core/UOPS_EXECUTED.X87/                                             (2.22%)
+   377,815,347,878      cpu_core/UOPS_EXECUTED.THREAD/                                          ( +-  0.05% )  (2.22%)
+   123,398,243,711      cpu_core/topdown-fe-bound/                                              ( +-  6.07% )  (2.22%)
+    49,466,135,243      cpu_core/FP_ARITH_INST_RETIRED.VECTOR/                                        ( +-  0.19% )  (2.22%)
+ 2,691,999,549,197      cpu_core/topdown-be-bound/                                              ( +-  0.16% )  (2.22%)
+ 3,144,836,265,138      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.34% )  (2.22%)
+   378,204,703,467      cpu_core/topdown-retiring/                                              ( +-  1.16% )  (2.22%)
+    41,121,491,141      cpu_core/topdown-bad-spec/                                              ( +-  9.97% )  (2.22%)
+   523,822,786,299      cpu_core/CPU_CLK_UNHALTED.DISTRIBUTED/                                        ( +-  0.34% )  (2.22%)
+    69,949,348,229      cpu_core/topdown-fetch-lat/                                             ( +-  5.92% )  (2.22%)
+     9,435,436,138      cpu_core/IDQ.DSB_CYCLES_ANY/     #      0.3 %  tma_dsb                  ( +-  0.99% )  (2.22%)
+     6,714,693,608      cpu_core/IDQ.DSB_CYCLES_OK/                                             ( +-  0.84% )  (2.22%)
+       276,037,082      cpu_core/INT_MISC.UOP_DROPPING/                                         ( +-  4.69% )  (2.22%)
+   119,282,552,975      cpu_core/topdown-fe-bound/                                              ( +-  3.49% )  (2.22%)
+ 2,688,499,535,830      cpu_core/topdown-be-bound/                                              ( +-  0.29% )  (2.22%)
+ 3,145,873,458,735      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.41% )  (2.22%)
+   378,334,265,350      cpu_core/topdown-retiring/                                              ( +-  1.24% )  (2.22%)
+       361,977,873      cpu_core/INT_MISC.CLEAR_RESTEER_CYCLES/ #      0.1 %  tma_branch_resteers      ( +-  3.26% )  (2.22%)
+    45,274,978,929      cpu_core/topdown-bad-spec/                                              ( +-  9.35% )  (2.22%)
+    69,977,970,114      cpu_core/topdown-fetch-lat/                                             ( +-  5.98% )  (2.22%)
+   533,064,911,568      cpu_core/CPU_CLK_UNHALTED.THREAD/                                        ( +-  0.28% )  (2.22%)
+        21,102,928      cpu_core/INT_MISC.UNKNOWN_BRANCH_CYCLES/                                        ( +-  6.97% )  (2.22%)
+       283,590,184      cpu_core/INT_MISC.UOP_DROPPING/                                         ( +-  8.19% )  (2.22%)
+   123,426,987,529      cpu_core/topdown-fe-bound/                                              ( +-  0.41% )  (2.22%)
+ 2,693,461,405,957      cpu_core/topdown-be-bound/                                              ( +-  0.15% )  (2.22%)
+ 3,145,768,699,433      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.38% )  (2.22%)
+   378,319,212,796      cpu_core/topdown-retiring/                                              ( +-  1.20% )  (2.22%)
+    41,171,624,880      cpu_core/topdown-bad-spec/                                              ( +- 10.36% )  (2.22%)
+        10,017,164      cpu_core/MACHINE_CLEARS.MEMORY_ORDERING/ #      0.0 %  tma_other_nukes          ( +-  5.22% )  (2.22%)
+        10,994,438      cpu_core/MACHINE_CLEARS.COUNT/                                          ( +-  4.56% )  (2.22%)
+    24,672,695,648      cpu_core/topdown-br-mispredict/                                         ( +-  0.38% )  (2.22%)
+   123,468,257,770      cpu_core/topdown-fe-bound/                                              ( +-  6.03% )  (2.22%)
+       285,555,008      cpu_core/INT_MISC.UOP_DROPPING/                                         ( +-  3.70% )  (2.22%)
+ 2,689,290,075,863      cpu_core/topdown-be-bound/                                              ( +-  0.30% )  (2.22%)
+ 3,148,295,679,895      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.35% )  (2.22%)
+        15,712,832      cpu_core/DECODE.LCP/             #      0.0 %  tma_lcp                  ( +-  4.05% )  (2.22%)
+   374,481,513,850      cpu_core/topdown-retiring/                                              ( +-  0.86% )  (2.22%)
+    41,166,254,926      cpu_core/topdown-bad-spec/                                              ( +-  9.92% )  (2.22%)
+    78,239,898,026      cpu_core/topdown-fetch-lat/                                             ( +-  5.19% )  (2.22%)
+   533,489,303,807      cpu_core/CPU_CLK_UNHALTED.THREAD/                                        ( +-  0.28% )  (2.22%)
+       281,265,980      cpu_core/INT_MISC.UOP_DROPPING/                                         ( +-  5.12% )  (2.22%)
+   123,531,043,684      cpu_core/topdown-fe-bound/                                              ( +-  0.34% )  (2.22%)
+ 2,691,468,092,082      cpu_core/topdown-be-bound/                                              ( +-  0.36% )  (2.22%)
+ 3,146,891,194,834      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.49% )  (2.22%)
+   370,203,201,396      cpu_core/topdown-retiring/                                              ( +-  1.84% )  (2.22%)
+    41,141,369,371      cpu_core/topdown-bad-spec/                                              ( +-  9.87% )  (2.22%)
+    74,095,875,169      cpu_core/topdown-fetch-lat/                                             ( +-  0.48% )  (2.22%)
+   533,407,028,491      cpu_core/CPU_CLK_UNHALTED.THREAD/                                        ( +-  0.31% )  (2.22%)
+   111,144,896,983      cpu_core/topdown-fe-bound/                                              ( +-  0.49% )  (2.22%)
+       288,907,615      cpu_core/INT_MISC.UOP_DROPPING/                                         ( +- 11.24% )  (2.22%)
+       193,984,318      cpu_core/ICACHE_TAG.STALLS/      #      0.0 %  tma_itlb_misses          ( +-  1.23% )  (2.22%)
+ 2,694,368,191,135      cpu_core/topdown-be-bound/                                              ( +-  0.39% )  (2.22%)
+ 3,148,167,845,962      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.39% )  (2.22%)
+       412,772,984      cpu_core/ICACHE_DATA.STALLS/     #      0.1 %  tma_icache_misses        ( +-  1.02% )  (2.22%)
+   370,372,687,754      cpu_core/topdown-retiring/                                              ( +-  0.39% )  (2.22%)
+    41,162,045,201      cpu_core/topdown-bad-spec/                                              ( +-  9.91% )  (2.22%)
+    74,124,041,382      cpu_core/topdown-fetch-lat/                                             ( +-  0.38% )  (2.22%)
+   533,456,360,007      cpu_core/CPU_CLK_UNHALTED.THREAD/                                        ( +-  0.27% )  (2.22%)
+   115,272,238,311      cpu_core/topdown-fe-bound/                                              ( +-  3.27% )  (2.22%)
+       288,119,656      cpu_core/INT_MISC.UOP_DROPPING/                                         ( +-  8.15% )  (2.22%)
+ 2,691,374,864,383      cpu_core/topdown-be-bound/                                              ( +-  0.39% )  (2.22%)
+ 3,150,342,679,268      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.48% )  (2.22%)
+   366,523,176,365      cpu_core/topdown-retiring/                                              ( +-  1.35% )  (2.22%)
+    37,080,272,337      cpu_core/topdown-bad-spec/                                              ( +-  0.48% )  (2.22%)
+    70,072,609,908      cpu_core/topdown-fetch-lat/                                             ( +-  6.04% )  (2.22%)
+   533,637,166,451      cpu_core/CPU_CLK_UNHALTED.THREAD/                                        ( +-  0.30% )  (2.22%)
+       272,641,533      cpu_core/INT_MISC.UOP_DROPPING/                                         ( +- 13.38% )  (2.22%)
+   115,411,260,240      cpu_core/topdown-fe-bound/                                              ( +-  4.05% )  (2.22%)
+     1,746,782,557      cpu_core/DSB2MITE_SWITCHES.PENALTY_CYCLES/ #      0.3 %  tma_dsb_switches         ( +-  5.47% )  (2.22%)
+ 2,697,275,300,584      cpu_core/topdown-be-bound/                                              ( +-  0.18% )  (2.22%)
+ 3,147,447,610,526      cpu_core/slots/                                                         ( +-  0.44% )  (2.22%)
+   366,185,090,847      cpu_core/topdown-retiring/                                              ( +-  1.33% )  (2.22%)
+                 0      cpu_core/CPU_CLK_UNHALTED.C02/   #      0.1 %  tma_serializing_operation  (2.22%)
+ 2,542,537,939,086      cpu_core/topdown-mem-bound/                                             ( +-  0.11% )  (2.22%)
+    37,048,588,470      cpu_core/topdown-bad-spec/                                              ( +-  0.44% )  (2.22%)
+   533,538,942,817      cpu_core/CPU_CLK_UNHALTED.THREAD/                                        ( +-  0.31% )  (2.22%)
+   119,402,315,610      cpu_core/topdown-fe-bound/                                              ( +-  3.73% )  (2.22%)
+       528,613,005      cpu_core/RESOURCE_STALLS.SCOREBOARD/                                        ( +-  0.98% )  (2.22%)
+ 2,690,712,348,741      cpu_core/topdown-be-bound/                                              ( +-  0.30% )  (2.22%)
+ 3,148,783,419,204      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.39% )  (2.22%)
+    20,874,697,460      cpu_core/BR_INST_RETIRED.ALL_BRANCHES/ #      0.3 %  tma_non_fused_branches   ( +-  0.11% )  (2.22%)
+   366,340,260,774      cpu_core/topdown-retiring/                                              ( +-  1.31% )  (2.22%)
+    37,064,938,113      cpu_core/topdown-bad-spec/                                              ( +-  0.40% )  (2.22%)
+    49,416,629,453      cpu_core/topdown-heavy-ops/                                             ( +-  0.40% )  (2.22%)
+   119,433,560,277      cpu_core/topdown-fe-bound/                                              ( +-  3.59% )  (2.22%)
+    11,480,252,706      cpu_core/INST_RETIRED.MACRO_FUSED/ #      0.3 %  tma_fused_instructions   ( +-  0.11% )  (2.22%)
+ 2,700,101,309,724      cpu_core/topdown-be-bound/                                              ( +-  0.24% )  (2.22%)
+ 3,146,951,357,343      cpu_core/slots/                                                         ( +-  0.53% )  (2.22%)
+   370,229,571,437      cpu_core/topdown-retiring/                                              ( +-  0.53% )  (2.22%)
+ 2,538,086,348,417      cpu_core/topdown-mem-bound/                                             ( +-  0.36% )  (2.22%)
+    37,044,408,840      cpu_core/topdown-bad-spec/                                              ( +-  0.53% )  (2.22%)
+    26,292,042,045      cpu_core/MEMORY_ACTIVITY.STALLS_L3_MISS/ #      4.9 %  tma_dram_bound         
+                                                         #      2.2 %  tma_l3_bound             ( +-  1.01% )  (2.22%)
+    37,868,874,675      cpu_core/MEMORY_ACTIVITY.STALLS_L2_MISS/                                        ( +-  0.68% )  (2.22%)
+   533,507,203,876      cpu_core/CPU_CLK_UNHALTED.THREAD/                                        ( +-  0.33% )  (2.22%)
+   119,371,467,526      cpu_core/topdown-fe-bound/                                              ( +-  3.75% )  (2.22%)
+ 2,694,369,306,376      cpu_core/topdown-be-bound/                                              ( +-  0.38% )  (2.22%)
+ 3,149,267,130,906      cpu_core/slots/                                                         ( +-  0.37% )  (2.22%)
+    95,509,755,744      cpu_core/MEMORY_ACTIVITY.STALLS_L1D_MISS/ #     10.8 %  tma_l2_bound             ( +-  0.50% )  (2.22%)
+   366,394,708,996      cpu_core/topdown-retiring/                                              ( +-  1.29% )  (2.22%)
+ 2,544,075,022,274      cpu_core/topdown-mem-bound/                                             ( +-  0.24% )  (2.22%)
+    37,071,070,333      cpu_core/topdown-bad-spec/                                              ( +-  0.37% )  (2.22%)
+    37,974,611,523      cpu_core/MEMORY_ACTIVITY.STALLS_L2_MISS/                                        ( +-  1.24% )  (2.22%)
+   533,408,769,432      cpu_core/CPU_CLK_UNHALTED.THREAD/                                        ( +-  0.28% )  (2.22%)
+   123,558,436,015      cpu_core/topdown-fe-bound/                                              ( +-  0.36% )  (2.22%)
+ 2,692,314,645,213      cpu_core/topdown-be-bound/                                              ( +-  0.37% )  (2.22%)
+ 3,148,563,362,952      cpu_core/slots/                                                         ( +-  0.45% )  (2.22%)
+    95,500,375,397      cpu_core/MEMORY_ACTIVITY.STALLS_L1D_MISS/ #     24.8 %  tma_l1_bound             ( +-  0.25% )  (2.22%)
+   227,637,434,260      cpu_core/EXE_ACTIVITY.BOUND_ON_LOADS/                                        ( +-  1.07% )  (2.22%)
+   370,410,836,017      cpu_core/topdown-retiring/                                              ( +-  1.91% )  (2.22%)
+ 2,555,842,143,097      cpu_core/topdown-mem-bound/                                             ( +-  0.28% )  (2.22%)
+    37,062,291,571      cpu_core/topdown-bad-spec/                                              ( +-  0.45% )  (2.22%)
+   533,477,473,986      cpu_core/CPU_CLK_UNHALTED.THREAD/                                        ( +-  0.32% )  (2.22%)
+   119,434,123,741      cpu_core/topdown-fe-bound/                                              ( +-  3.71% )  (2.22%)
+ 2,699,916,473,469      cpu_core/topdown-be-bound/                                              ( +-  0.43% )  (2.22%)
+ 3,148,957,945,556      cpu_core/slots/                                                         ( +-  0.42% )  (2.22%)
+   213,231,635,821      cpu_core/EXE_ACTIVITY.BOUND_ON_STORES/ #     39.9 %  tma_store_bound          ( +-  0.96% )  (2.22%)
+   362,254,275,730      cpu_core/topdown-retiring/                                              ( +-  2.43% )  (2.22%)
+ 2,552,062,584,139      cpu_core/topdown-mem-bound/                                             ( +-  0.27% )  (2.22%)
+    37,066,883,450      cpu_core/topdown-bad-spec/                                              ( +-  0.43% )  (2.22%)
+   533,804,069,694      cpu_core/CPU_CLK_UNHALTED.THREAD/                                        ( +-  0.31% )  (2.22%)
+   115,316,528,617      cpu_core/topdown-fe-bound/                                              ( +-  3.45% )  (2.22%)
+ 2,704,354,522,836      cpu_core/topdown-be-bound/                                              ( +-  0.29% )  (2.22%)
+ 3,151,881,502,342      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.40% )  (2.22%)
+   374,949,070,954      cpu_core/topdown-retiring/                                              ( +-  2.35% )  (2.22%)
+    37,101,285,625      cpu_core/topdown-bad-spec/                                              ( +-  0.41% )  (2.22%)
+    49,462,730,294      cpu_core/topdown-heavy-ops/                                             ( +-  0.40% )  (2.22%)
+       494,384,855      cpu_core/UOPS_RETIRED.MS/        #      1.5 %  tma_few_uops_instructions
+                                                         #      0.0 %  tma_microcode_sequencer  ( +-  1.38% )  (2.22%)
+   119,573,772,615      cpu_core/topdown-fe-bound/                                              ( +-  3.71% )  (2.22%)
+ 2,698,647,206,362      cpu_core/topdown-be-bound/                                              ( +-  0.32% )  (2.22%)
+ 3,150,404,623,458      cpu_core/TOPDOWN.SLOTS/                                                 ( +-  0.50% )  (2.22%)
+   374,784,054,081      cpu_core/topdown-retiring/                                              ( +-  2.42% )  (2.22%)
+    37,083,778,913      cpu_core/topdown-bad-spec/                                              ( +-  0.50% )  (2.22%)
+    49,444,584,146      cpu_core/topdown-heavy-ops/                                             ( +-  0.48% )  (2.22%)
+   196,616,073,559      cpu_core/MEM_UOP_RETIRED.ANY/    #      5.4 %  tma_memory_operations    ( +-  0.08% )  (2.22%)
+   115,415,804,254      cpu_core/topdown-fe-bound/                                              ( +-  4.07% )  (2.22%)
+ 2,701,548,930,999      cpu_core/topdown-be-bound/                                              ( +-  0.60% )  (2.22%)
+ 3,147,053,314,322      cpu_core/slots/                                                         ( +-  0.37% )  (2.22%)
+   370,284,977,573      cpu_core/topdown-retiring/                                              ( +-  2.24% )  (2.22%)
+ 2,546,421,415,161      cpu_core/topdown-mem-bound/                                             ( +-  0.31% )  (2.22%)
+    37,044,867,355      cpu_core/topdown-bad-spec/                                              ( +-  0.38% )  (2.22%)
+   533,161,616,089      cpu_core/CPU_CLK_UNHALTED.THREAD/                                        ( +-  0.27% )  (2.22%)
+       411,586,332      cpu_core/ARITH.DIV_ACTIVE/       #      0.1 %  tma_divider              ( +-  0.57% )  (2.22%)
+   123,470,907,998      cpu_core/topdown-fe-bound/                                              ( +-  5.79% )  (2.22%)
+ 2,698,662,443,778      cpu_core/topdown-be-bound/                                              ( +-  0.46% )  (2.22%)
+   <not supported>      cpu_atom/TOPDOWN_BAD_SPECULATION.MACHINE_CLEARS/                                      
+   <not supported>      cpu_atom/TOPDOWN_RETIRING.ALL/                                        
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_BAD_SPECULATION.NUKE/ #      nan %  tma_nuke               
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_BAD_SPECULATION.MACHINE_CLEARS/                                      
+   <not supported>      cpu_atom/TOPDOWN_BAD_SPECULATION.FASTNUKE/ #      nan %  tma_fast_nuke          
+   <not supported>      cpu_atom/TOPDOWN_RETIRING.ALL/                                        
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.ALLOC_RESTRICTIONS/ #      nan %  tma_allocation_restriction
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.SERIALIZATION/ #      nan %  tma_serialization      
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.ALLOC_RESTRICTIONS/                                      
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.REORDER_BUFFER/ #      nan %  tma_reorder_buffer     
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.ALLOC_RESTRICTIONS/                                      
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.REGISTER/ #      nan %  tma_register           
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.PREDECODE/ #      nan %  tma_predecode          
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.FRONTEND_BANDWIDTH/                                      
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.FRONTEND_BANDWIDTH/                                      
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.OTHER/ #      nan %  tma_other_fb           
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.ALLOC_RESTRICTIONS/                                      
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.NON_MEM_SCHEDULER/ #      nan %  tma_non_mem_scheduler  
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.MEM_SCHEDULER/ #      nan %  tma_mem_scheduler      
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.ALLOC_RESTRICTIONS/                                      
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_BE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.FRONTEND_LATENCY/                                      
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.ITLB/  #      nan %  tma_itlb_misses        
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.ICACHE/ #      nan %  tma_icache_misses      
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.FRONTEND_LATENCY/                                      
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.DECODE/ #      nan %  tma_decode             
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.FRONTEND_BANDWIDTH/                                      
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.CISC/  #      nan %  tma_cisc               
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.FRONTEND_BANDWIDTH/                                      
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.FRONTEND_LATENCY/                                      
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.ALL/                                        
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.BRANCH_RESTEER/ #      nan %  tma_branch_resteer     
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.BRANCH_DETECT/ #      nan %  tma_branch_detect      
+   <not supported>      cpu_atom/CPU_CLK_UNHALTED.CORE/                                       
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.FRONTEND_LATENCY/                                      
+   <not supported>      cpu_atom/TOPDOWN_FE_BOUND.ALL/                                        
+
+     115.811273359 +- 0.372193719 seconds time elapsed  ( +-  0.32% )
+
