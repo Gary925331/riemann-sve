@@ -123,7 +123,7 @@ int main(int argc, char *argv[]) {
     	if (argc > 1) {
         	num_cores = atoi(argv[1]);
     	}
-	int type = FLUX_HLL;
+	int type = FLUX_VANLEER;
 	if (argc > 2) {
     		type = atoi(argv[2]);   // ./program 8 0  → HLL；./program 8 1 → LF
 	}
@@ -131,7 +131,9 @@ int main(int argc, char *argv[]) {
     		printf(">>> 目前使用的通量算法：HLL (type=%d)\n", type);
 	} else if (type == FLUX_RUS) {
     		printf(">>> 目前使用的通量算法：Rusnaov (type=%d)\n", type);
-	} else {
+	} else if (type == FLUX_VANLEER) {
+                printf(">>> 目前使用的通量算法：VANLEER (type=%d)\n", type);
+	}else {
     		printf(">>> 警告：type=%d 不是有效值，程式會走 else 分支\n", type);
 	}
 	int type_limiter = MC;
