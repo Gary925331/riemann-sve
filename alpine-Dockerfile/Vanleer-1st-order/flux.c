@@ -129,6 +129,14 @@ float *restrict momentum_Y,float *restrict h,const int type,int type_limiter,int
             						momentum_F_X[index] = (S2*mom_left_X - S1*mom_right_X)/(S2-S1) + S1*S2*(mass_r * u_r - mass_l * u_l)/(S2-S1);
 							momentum_F_Y[index] = (S2*mom_left_Y - S1*mom_right_Y)/(S2-S1) + S1*S2*(mass_r * v_r - mass_l * v_l)/(S2-S1);
 						}
+					}else if (type == FLUX_VANLEER){
+						float Z1l, Z2l, Z1r, Z2r;
+						vanleer_weights(u_l, a_l, &Z1l, &Z2l);
+						vanleer_weights(u_r, a_r, &Z1r, &Z2r);
+						float Z3r = Z1r - 1.0f;
+						mass_F[index]       = mass_left * Z1l + mass_l * Z2l - mass_right * Z3r - mass_r * Z2r;
+						momentum_F_X[index] = mom_left_X * Z1l + mass_l * u_l * Z2l - mom_right_X*Z3r - mass_r*u_r * Z2r;
+						momentum_F_Y[index] = mom_left_Y * Z1l + mass_l * v_l * Z2l - mom_right_Y * Z3r - mass_r * v_r * Z2r; 
 					}else{
 						float S_L = fabsf(u_l) + a_l;
                                         	float S_R = fabsf(u_r) + a_r;
