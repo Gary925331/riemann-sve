@@ -34,9 +34,17 @@
         }
         return result;
         }
+	/*Van Leer Flux*/
+	static inline void vanleer(float U, float a, float *Z1, float *Z2){
+	float M  = U / a;
+	float Mc = 0.5f*(fabsf(M + 1.0f) - fabsf(M - 1.0f));   /* = clamp(M, -1, 1) */
+	float t  = 1.0f - Mc*Mc;
+	*Z1 = 0.25f*(Mc + 1.0f)*(Mc + 1.0f)*(2.0f - Mc);
+	*Z2 = 0.25f*a*t*t;
+	}
 
 void Calculation(float *restrict u,float *restrict v,float *restrict a,float *restrict mass_F,float *restrict momentum_F_X,float *restrict momentum_F_Y,float *restrict mass_G,float *restrict momentum_G_X,float *restrict momentum_G_Y,float *restrict mass,float *restrict momentum_X,
-float *restrict momentum_Y,float *restrict h,int type,int type_limiter,int NX,int NY,float DX,float DY,float g){
+float *restrict momentum_Y,float *restrict h,const int type,int type_limiter,int NX,int NY,float DX,float DY,float g){
 	#pragma omp for	
 	for (int i = 1; i < NX+2; i++){
 			float wL = 1.0f, wR = 1.0f;
