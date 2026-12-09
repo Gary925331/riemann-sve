@@ -5,7 +5,7 @@
 #include "flux.h"
 #include "mclimiter.h"
 	
-	static inline float slope_minmod(float U_L, float U_C, float U_R, float dx){
+	float slope_minmod(float U_L, float U_C, float U_R, float dx){
 	float dU_dx;
         float Forward  = (U_R - U_C) / dx;
         float Backward = (U_C - U_L) / dx;
@@ -19,7 +19,7 @@
         return dU_dx;
         }       
 
-        static inline float slope_limit(int type_limiter, float U_L, float U_C, float U_R, float dx){
+        float slope_limit(int type_limiter, float U_L, float U_C, float U_R, float dx){
         float result;
         float m       = slope_minmod(U_L, U_C, U_R, dx);
         float Central = (U_R - U_L) / (2.0f*dx);
@@ -35,7 +35,7 @@
         return result;
         }
 	/*Van Leer Flux*/
-	static inline void vanleer_weights(float U, float a, float *Z1, float *Z2){
+	void vanleer_weights(float U, float a, float *Z1, float *Z2){
 	float M  = U / a;
 	float Mc = 0.5f*(fabsf(M + 1.0f) - fabsf(M - 1.0f));   /* = clamp(M, -1, 1) */
 	float t  = 1.0f - Mc*Mc;
