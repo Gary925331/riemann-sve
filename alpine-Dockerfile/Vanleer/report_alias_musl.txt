@@ -1,0 +1,40 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 6K of event 'cpu_core/ld_blocks.address_alias/'
+# Event count (approx.): 623718711
+#
+# Overhead  Symbol                  IPC   [IPC Coverage]
+# ........  ......................  ....................
+#
+    95.77%  [.] Compute_F_from_P    -      -            
+     3.66%  [.] Update_U_from_F     -      -            
+     0.21%  [k] 0xffffffffb1d885a4  -      -            
+     0.03%  [k] 0xffffffffb1d879ee  -      -            
+     0.03%  [k] 0xffffffffb1f6c921  -      -            
+     0.02%  [k] 0xffffffffb1600b90  -      -            
+     0.02%  [k] 0xffffffffb19cb330  -      -            
+     0.02%  [k] 0xffffffffb1a035bf  -      -            
+     0.02%  [k] 0xffffffffb1a035ed  -      -            
+     0.02%  [k] 0xffffffffb1a0401d  -      -            
+     0.02%  [k] 0xffffffffb1a23115  -      -            
+     0.02%  [k] 0xffffffffb1a2314f  -      -            
+     0.02%  [k] 0xffffffffb1a23208  -      -            
+     0.02%  [k] 0xffffffffb1a23790  -      -            
+     0.02%  [k] 0xffffffffb1a97880  -      -            
+     0.02%  [k] 0xffffffffb1cd9637  -      -            
+     0.02%  [k] 0xffffffffb1ce9a9a  -      -            
+     0.02%  [k] 0xffffffffb1ce9aa6  -      -            
+     0.02%  [k] 0xffffffffb1d8014e  -      -            
+     0.02%  [k] 0xffffffffb1d8227b  -      -            
+     0.02%  [k] 0xffffffffb1e10cf4  -      -            
+     0.02%  [k] 0xffffffffb1f54036  -      -            
+     0.02%  [k] 0xffffffffb1f67dcf  -      -            
+     0.02%  [k] 0xffffffffb1f67dd7  -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
