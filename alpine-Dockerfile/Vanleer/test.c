@@ -16,8 +16,8 @@ float *restrict Right_f0, *restrict Right_f1, *restrict Right_f2;
 float *restrict Bottom_f0, *restrict Bottom_f1, *restrict Bottom_f2;
 float *restrict Top_f0, *restrict Top_f1, *restrict Top_f2;
 float *restrict a;  // Wave propagation speed
-const int NX = 2000;
-const int NY = 2000;
+const int NX = 200;
+const int NY = 200;
 const int N = NX*NY;
 const float G = 9.81;
 const float L = 200.0;
@@ -28,7 +28,7 @@ const float CFL = 0.25;
 float DT;
 float DT_ON_DX, DT_ON_DY;
 int NO_STEPS = 0;
-const float TOTAL_TIME = 1.0; // Seconds for water
+const float TOTAL_TIME = 500.0; // Seconds for water
 
 void Allocate_and_Init_Memory() {
     size_t alignment = 32; int i, j, cell_index;
