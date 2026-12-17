@@ -3,14 +3,19 @@
 #
 # Total Lost Samples: 0
 #
-# Samples: 6  of event 'cpu_core/ld_blocks.address_alias/'
-# Event count (approx.): 600018
+# Samples: 87  of event 'cpu_core/ld_blocks.address_alias/'
+# Event count (approx.): 8700261
 #
-# Overhead  Symbol                IPC   [IPC Coverage]
-# ........  ....................  ....................
+# Overhead  Symbol                  IPC   [IPC Coverage]
+# ........  ......................  ....................
 #
-    66.67%  [.] Update_U_from_F   -      -            
-    33.33%  [.] Compute_F_from_P  -      -            
+    40.23%  [.] Compute_P_from_U    -      -            
+    33.33%  [.] Update_U_from_F     -      -            
+    20.69%  [.] Compute_F_from_P    -      -            
+     2.30%  [k] 0xffffffff9ee03686  -      -            
+     1.15%  [k] 0xffffffff9ee036af  -      -            
+     1.15%  [k] 0xffffffff9ee036b5  -      -            
+     1.15%  [k] 0xffffffff9ee232f8  -      -            
 
 
 #
