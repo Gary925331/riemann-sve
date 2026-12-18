@@ -66,6 +66,19 @@ perf annotate -i alias_glibc.data --stdio Update_U_from_F > annotate_alias_glibc
 # 4. Memory use (run in a second terminal while the program is running)
 ps -o pid,vsz,rss,comm -C main
 ps -o pid,vsz,rss,comm -C main_musl
+
+# 5. Page offset of every array (the program prints 37 lines and exits; no simulation)
+#    First set NX and NY in test.c (lines 19-20), and set N below to the same value.
+N=170
+gcc      -O3 -march=native -ffast-math -DSHOW_OFFSETS test.c -o main_offsets      -lm
+musl-gcc -O3 -march=native -ffast-math -DSHOW_OFFSETS test.c -o main_musl_offsets -lm
+./main_offsets          > offsets_glibc_$N.txt
+env $TUN ./main_offsets > offsets_tunable_$N.txt
+./main_musl_offsets     > offsets_musl_$N.txt
+python3 plot_offsets.py page_offsets_$N.png \
+    "${N}x$N, glibc (default)=offsets_glibc_$N.txt" \
+    "${N}x$N, glibc + tunable=offsets_tunable_$N.txt" \
+    "${N}x$N, musl=offsets_musl_$N.txt"
 ```
 
 `TUN` must be set in the same terminal before the `env $TUN` lines. If it is empty, those lines silently run the default glibc configuration.
