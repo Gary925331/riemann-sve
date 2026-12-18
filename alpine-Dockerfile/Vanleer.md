@@ -146,6 +146,17 @@ These are the loads in `Bottom_f*[index] = hp*[index-1]`. The previous iteration
 
 All three are about 37 × 16,000,000 B ≈ 578,000 KB. The tunable changes where the arrays are, not how much memory is used.
 
+## Array size and the mmap threshold
+
+glibc's `malloc` gives every allocation of 128 KB (131,072 B) or more its own `mmap`, and every
+`mmap` starts at the same page offset. Each array here is `NX × NY × 4` bytes, so:
+
+- 170 × 170 = 115,600 B, below the threshold (arrays are on the heap);
+- 200 × 200 = 160,000 B, above the threshold (each array is its own `mmap`).
+
+Nothing else changes between the two sizes. `TOTAL_TIME = 500`, so 170 × 170 runs 33,993 steps
+and 200 × 200 runs 39,985 steps.
+
 ## Which statistics explain the difference
 
 The argument rests on six observations. Read them in this order.
