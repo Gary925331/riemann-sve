@@ -169,8 +169,51 @@ and 200 × 200 runs 39,985 steps.
 | Loads per cell-step | 37.5 | 37.4 | 37.5 | 37.5 | 37.4 | 37.4 |
 | Cycles per cell-step | 43.7 | 51.9 | 44.3 | 149.7 | 49.9 | 36.5 |
 
-Loads per cell-step = mem_inst_retired.all_loads ÷ (NX × NY × steps)
-Cycles per cell-step = Cycle ÷ (NX x NY x steps)
+Loads per cell-step = mem_inst_retired.all_loads ÷ (NX × NY × steps)\
+Cycles per cell-step = Cycle ÷ (NX x NY x steps)\
+
+How to read it:
+
+- Loads per cell-step are the same in all six runs, so every run does the same work. The
+  difference in cycles comes from how long the loads wait.
+- glibc below the threshold has the same aliasing and speed as glibc + tunable. Above the
+  threshold, aliasing per cell-step rises about 380 times (0.0034 → 1.30) and the run becomes
+  4.11 times slower than glibc + tunable.
+- The tunable changes nothing at 170² because the arrays are already on the heap. At 200² it
+  moves them to the heap and the aliasing disappears. The threshold therefore acts like a switch:
+  it decides whether the arrays share one page offset, and that decides the aliasing.
+- musl stays at about 50 cycles per cell-step on both sides of the threshold. At 170² it is the
+  slowest of the three because of its aliasing in `Compute_F_from_P` (see Table 7).
+- Open question: musl's aliasing is 3.6 times higher at 200² than at 170², although the
+  arrays used in `Compute_F_from_P` have the same page offsets at both sizes (Table 7). This is
+  not explained yet.
+
+### Table 7. Page offset of each array (`offsets_*.txt`, `page_offsets_*.png`)
+
+| | 170² (below threshold) | 200² (above threshold) |
+|---|---|---|
+| glibc (default) | 64, 992, 1920, … (+928 B each); 37 distinct | all 37 arrays at 64 |
+| glibc + tunable | | |
+| musl | 32, 64, 64, 96, 96, …, 544, 512, 512, 480; 17 distinct | 32, 64, 64, 96, 96, …, 576, 576, 608, 608; 19 distinct |
+
+How to read it:
+
+- Page offset = address mod 4096. The CPU checks a load against pending stores with only
+  these 12 bits. Addresses change from run to run because of ASLR, but ASLR moves memory by whole
+  pages, so the page offset is the same in every run.
+- glibc at 200²: every array starts at 64, so a load from one array and a store to another at
+  the same index match in all 12 bits. This gives the 1.30 alias events per cell-step in Table 6.
+- glibc at 170²: on the heap, each array starts 115,616 B after the previous one, which is
+  928 B further into the page. That is wider than the store buffer can cover, so almost no
+  aliasing.
+- musl: every allocation gets a small offset that grows by 32 B every two arrays. The arrays
+  that `Compute_F_from_P` reads (p, u: 32–128 B) and writes (f, fp, fm, h, hp, hm: 128–416 B)
+  are only 0–96 B apart, close enough to alias. This is why musl's aliasing is in
+  `Compute_F_from_P`.
+- musl at 170²: the last five arrays share one larger block with 131,072 B slots (32 pages), so
+  their offsets go back to 544–480. At 200² every array is its own `mmap` and the offsets keep
+  rising to 608.
+
 ## Which statistics explain the difference
 
 The argument rests on six observations. Read them in this order.
