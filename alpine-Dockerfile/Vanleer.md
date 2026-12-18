@@ -193,7 +193,7 @@ How to read it:
 | | 170² (below threshold) | 200² (above threshold) |
 |---|---|---|
 | glibc (default) | 64, 992, 1920, … (+928 B each); 37 distinct | all 37 arrays at 64 |
-| glibc + tunable | | |
+| glibc + tunable | same as default (64, 992, 1920, …); 37 distinct | 64, 384, 704, 1024, … (+320 B each); 37 distinct |
 | musl | 32, 64, 64, 96, 96, …, 544, 512, 512, 480; 17 distinct | 32, 64, 64, 96, 96, …, 576, 576, 608, 608; 19 distinct |
 
 How to read it:
