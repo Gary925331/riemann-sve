@@ -157,6 +157,18 @@ glibc's `malloc` gives every allocation of 128 KB (131,072 B) or more its own `m
 Nothing else changes between the two sizes. `TOTAL_TIME = 500`, so 170 × 170 runs 33,993 steps
 and 200 × 200 runs 39,985 steps.
 
+### Table 6. `perf stat` counters below and above the threshold
+
+| | 170² glibc | 170² musl | 170² glibc + tunable | 200² glibc | 200² musl | 200² glibc + tunable |
+|---|---|---|---|---|---|---|
+| Array size vs threshold | below | below | below | above | above | above |
+| Elapsed time | 9.19 s | 10.90 s | 9.31 s | 51.27 s | 17.08 s | 12.48 s |
+| Slower than glibc + tunable | 0.99× | 1.17× | 1.00× | **4.11×** | 1.37× | 1.00× |
+| `ld_blocks.address_alias` | 3,371,719 | 114,212,845 | 3,843,289 | 2,078,215,997 | 661,653,484 | 2,085,581 |
+| **4K aliasing per cell-step** | **0.0034** | **0.12** | **0.0039** | **1.30** | **0.41** | **0.0013** |
+| Loads per cell-step | 37.5 | 37.4 | 37.5 | 37.5 | 37.4 | 37.4 |
+| Cycles per cell-step | 43.7 | 51.9 | 44.3 | 149.7 | 49.9 | 36.5 |
+
 ## Which statistics explain the difference
 
 The argument rests on six observations. Read them in this order.
