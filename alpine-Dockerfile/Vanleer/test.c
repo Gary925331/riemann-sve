@@ -16,8 +16,8 @@ float *restrict Right_f0, *restrict Right_f1, *restrict Right_f2;
 float *restrict Bottom_f0, *restrict Bottom_f1, *restrict Bottom_f2;
 float *restrict Top_f0, *restrict Top_f1, *restrict Top_f2;
 float *restrict a;  // Wave propagation speed
-const int NX = 170;
-const int NY = 170;
+const int NX = 200;
+const int NY = 200;
 const int N = NX*NY;
 const float G = 9.81;
 const float L = 200.0;
