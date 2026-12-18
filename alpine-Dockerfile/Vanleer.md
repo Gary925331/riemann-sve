@@ -169,6 +169,8 @@ and 200 × 200 runs 39,985 steps.
 | Loads per cell-step | 37.5 | 37.4 | 37.5 | 37.5 | 37.4 | 37.4 |
 | Cycles per cell-step | 43.7 | 51.9 | 44.3 | 149.7 | 49.9 | 36.5 |
 
+Loads per cell-step = mem_inst_retired.all_loads ÷ (NX × NY × steps)
+Cycles per cell-step = Cycle ÷ (NX x NY x steps)
 ## Which statistics explain the difference
 
 The argument rests on six observations. Read them in this order.
