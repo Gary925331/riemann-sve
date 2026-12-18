@@ -320,6 +320,25 @@ int main() {
     float time = 0.0;
     // Allocate
     Allocate_and_Init_Memory();
+    #ifdef SHOW_OFFSETS
+    // Build with -DSHOW_OFFSETS: print where each array starts inside its 4 KB page, then exit.
+    {
+        const char *names[] = {"p0","p1","p2","u0","u1","u2","f0","f1","f2","h0","h1","h2",
+                               "fp0","fp1","fp2","fm0","fm1","fm2","hp0","hp1","hp2","hm0","hm1","hm2",
+                               "Left_f0","Left_f1","Left_f2","Right_f0","Right_f1","Right_f2",
+                               "Bottom_f0","Bottom_f1","Bottom_f2","Top_f0","Top_f1","Top_f2","a"};
+        float *ptrs[] = {p0,p1,p2,u0,u1,u2,f0,f1,f2,h0,h1,h2,
+                         fp0,fp1,fp2,fm0,fm1,fm2,hp0,hp1,hp2,hm0,hm1,hm2,
+                         Left_f0,Left_f1,Left_f2,Right_f0,Right_f1,Right_f2,
+                         Bottom_f0,Bottom_f1,Bottom_f2,Top_f0,Top_f1,Top_f2,a};
+        printf("%-10s %18s %14s %7s\n", "array", "address", "addr mod 4096", "L1 set");
+        for (i = 0; i < 37; i++) {
+            unsigned long addr = (unsigned long)ptrs[i];
+            printf("%-10s %18p %14lu %7lu\n", names[i], (void*)ptrs[i], addr % 4096, (addr % 4096) / 64);
+        }
+        return 0;
+    }
+    #endif
     // Compute U from P
     Compute_U_from_P();
     Compute_P_from_U();
