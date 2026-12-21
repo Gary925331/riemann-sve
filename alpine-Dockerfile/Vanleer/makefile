@@ -1,12 +1,16 @@
-all: main main_musl
+COMPILER=gcc
+
+all: main
 
 main: test.c
-	gcc -O3 -march=native -ffast-math test.c -c -lm 
-	gcc -O3 -march=native -ffast-math test.c -o main -lm 
+	${COMPILER} -O3 -march=native -ffast-math test.c -c -lm
+	${COMPILER} -O3 -march=native -ffast-math test.c -o main -lm
 
-main_musl: test.c
- 
-	musl-gcc -O3 -march=native -ffast-math test.c -o main_musl -lm
+image:
+	docker build -t vanleer .
+
+container:
+	docker run -it vanleer
 
 clean:
 	rm -f main main_musl
