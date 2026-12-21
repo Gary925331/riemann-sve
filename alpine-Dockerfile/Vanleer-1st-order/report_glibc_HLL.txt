@@ -1,0 +1,59 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 85K of event 'cpu_core/cycles/u'
+# Event count (approx.): 96313139390
+#
+# Overhead  Symbol                              IPC   [IPC Coverage]
+# ........  ..................................  ....................
+#
+    51.65%  [.] Calculation                     -      -            
+    39.94%  [.] state                           -      -            
+     2.93%  [.] __printf_fp_buffer_1.isra.0     -      -            
+     0.98%  [.] __mpn_divrem                    -      -            
+     0.70%  [.] __printf_buffer                 -      -            
+     0.66%  [.] ghost                           -      -            
+     0.62%  [.] hack_digit                      -      -            
+     0.58%  [.] __mpn_mul_1                     -      -            
+     0.32%  [.] __strlen_avx2                   -      -            
+     0.31%  [.] __printf_fp_l_buffer            -      -            
+     0.22%  [.] __printf_buffer_write           -      -            
+     0.16%  [.] __memmove_avx_unaligned_erms    -      -            
+     0.16%  [.] __strchrnul_avx2                -      -            
+     0.10%  [.] __mpn_rshift                    -      -            
+     0.07%  [.] memcpy@@GLIBC_2.14@plt          -      -            
+     0.07%  [.] main                            -      -            
+     0.07%  [.] __mpn_extract_double            -      -            
+     0.06%  [.] __mpn_cmp                       -      -            
+     0.05%  [.] __libc_alloca_cutoff            -      -            
+     0.04%  [.] __mpn_lshift                    -      -            
+     0.04%  [.] Initial                         -      -            
+     0.04%  [.] __mpn_mul                       -      -            
+     0.04%  [.] __printf_buffer_to_file_done    -      -            
+     0.03%  [.] __vfprintf_internal             -      -            
+     0.03%  [.] __fprintf_chk                   -      -            
+     0.03%  [k] 0xffffffffb1600b90              -      -            
+     0.03%  [.] strlen@plt                      -      -            
+     0.02%  [.] __strchrnul_ifunc@plt           -      -            
+     0.02%  [.] time_calculation                -      -            
+     0.01%  [k] 0xffffffffb1600ef0              -      -            
+     0.01%  [.] __printf_buffer_to_file_switch  -      -            
+     0.01%  [.] __fprintf_chk@plt               -      -            
+     0.01%  [.] __printf_buffer_done            -      -            
+     0.00%  [.] __printf_buffer_to_file_init    -      -            
+     0.00%  [.] _IO_file_write@@GLIBC_2.2.5     -      -            
+     0.00%  [.] __printf_buffer_flush           -      -            
+     0.00%  [.] __GI___libc_write               -      -            
+     0.00%  [.] _IO_do_write@@GLIBC_2.2.5       -      -            
+     0.00%  [.] _IO_file_overflow@@GLIBC_2.2.5  -      -            
+     0.00%  [k] 0xffffffffb1600260              -      -            
+     0.00%  [.] __printf_buffer_flush_to_file   -      -            
+     0.00%  [.] _dlfo_process_initial           -      -            
+     0.00%  [.] mmap64                          -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
