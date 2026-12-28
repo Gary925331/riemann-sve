@@ -16,8 +16,8 @@ float *restrict Right_f0, *restrict Right_f1, *restrict Right_f2;
 float *restrict Bottom_f0, *restrict Bottom_f1, *restrict Bottom_f2;
 float *restrict Top_f0, *restrict Top_f1, *restrict Top_f2;
 float *restrict a;  // Wave propagation speed
-const int NX = 200;
-const int NY = 200;
+const int NX = 2000;
+const int NY = 2000;
 const int N = NX*NY;
 const float G = 9.81;
 const float L = 200.0;
@@ -28,55 +28,93 @@ const float CFL = 0.25;
 float DT;
 float DT_ON_DX, DT_ON_DY;
 int NO_STEPS = 0;
-const float TOTAL_TIME = 500.0; // Seconds for water
-
+const float TOTAL_TIME = 1.0; // Seconds for water
 void Allocate_and_Init_Memory() {
-    size_t alignment = 32; int i, j, cell_index;
-    posix_memalign((void**)&p0, alignment, N*sizeof(float));
-    posix_memalign((void**)&p1, alignment, N*sizeof(float));
-    posix_memalign((void**)&p2, alignment, N*sizeof(float));
-    posix_memalign((void**)&u0, alignment, N*sizeof(float));
-    posix_memalign((void**)&u1, alignment, N*sizeof(float));
-    posix_memalign((void**)&u2, alignment, N*sizeof(float));
-    posix_memalign((void**)&f0, alignment, N*sizeof(float));
-    posix_memalign((void**)&f1, alignment, N*sizeof(float));
-    posix_memalign((void**)&f2, alignment, N*sizeof(float));
-    posix_memalign((void**)&h0, alignment, N*sizeof(float));
-    posix_memalign((void**)&h1, alignment, N*sizeof(float));
-    posix_memalign((void**)&h2, alignment, N*sizeof(float));
-    posix_memalign((void**)&fp0, alignment, N*sizeof(float));
-    posix_memalign((void**)&fp1, alignment, N*sizeof(float));
-    posix_memalign((void**)&fp2, alignment, N*sizeof(float));
-    posix_memalign((void**)&fm0, alignment, N*sizeof(float));
-    posix_memalign((void**)&fm1, alignment, N*sizeof(float));
-    posix_memalign((void**)&fm2, alignment, N*sizeof(float));
+    size_t alignment = 4096; int i, j, cell_index;
+    size_t size = N*sizeof(float) + 4096;
+    posix_memalign((void**)&p0, alignment, size);
+    posix_memalign((void**)&p1, alignment, size);
+    posix_memalign((void**)&p2, alignment, size);
+    posix_memalign((void**)&u0, alignment, size);
+    posix_memalign((void**)&u1, alignment, size);
+    posix_memalign((void**)&u2, alignment, size);
+    posix_memalign((void**)&f0, alignment, size);
+    posix_memalign((void**)&f1, alignment, size);
+    posix_memalign((void**)&f2, alignment, size);
+    posix_memalign((void**)&h0, alignment, size);
+    posix_memalign((void**)&h1, alignment, size);
+    posix_memalign((void**)&h2, alignment, size);
+    posix_memalign((void**)&fp0, alignment, size);
+    posix_memalign((void**)&fp1, alignment, size);
+    posix_memalign((void**)&fp2, alignment, size);
+    posix_memalign((void**)&fm0, alignment, size);
+    posix_memalign((void**)&fm1, alignment, size);
+    posix_memalign((void**)&fm2, alignment, size);
 
-    posix_memalign((void**)&hp0, alignment, N*sizeof(float));
-    posix_memalign((void**)&hp1, alignment, N*sizeof(float));
-    posix_memalign((void**)&hp2, alignment, N*sizeof(float));
-    posix_memalign((void**)&hm0, alignment, N*sizeof(float));
-    posix_memalign((void**)&hm1, alignment, N*sizeof(float));
-    posix_memalign((void**)&hm2, alignment, N*sizeof(float));
-    posix_memalign((void**)&Left_f0, alignment, N*sizeof(float));
-    posix_memalign((void**)&Left_f1, alignment, N*sizeof(float));
-    posix_memalign((void**)&Left_f2, alignment, N*sizeof(float));
-    posix_memalign((void**)&Right_f0, alignment, N*sizeof(float));
-    posix_memalign((void**)&Right_f1, alignment, N*sizeof(float));
-    posix_memalign((void**)&Right_f2, alignment, N*sizeof(float));
+    posix_memalign((void**)&hp0, alignment, size);
+    posix_memalign((void**)&hp1, alignment, size);
+    posix_memalign((void**)&hp2, alignment, size);
+    posix_memalign((void**)&hm0, alignment, size);
+    posix_memalign((void**)&hm1, alignment, size);
+    posix_memalign((void**)&hm2, alignment, size);
+    posix_memalign((void**)&Left_f0, alignment, size);
+    posix_memalign((void**)&Left_f1, alignment, size);
+    posix_memalign((void**)&Left_f2, alignment, size);
+    posix_memalign((void**)&Right_f0, alignment, size);
+    posix_memalign((void**)&Right_f1, alignment, size);
+    posix_memalign((void**)&Right_f2, alignment, size);
 
-    posix_memalign((void**)&Bottom_f0, alignment, N*sizeof(float));
-    posix_memalign((void**)&Bottom_f1, alignment, N*sizeof(float));
-    posix_memalign((void**)&Bottom_f2, alignment, N*sizeof(float));
-    posix_memalign((void**)&Top_f0, alignment, N*sizeof(float));
-    posix_memalign((void**)&Top_f1, alignment, N*sizeof(float));
-    posix_memalign((void**)&Top_f2, alignment, N*sizeof(float));
+    posix_memalign((void**)&Bottom_f0, alignment, size);
+    posix_memalign((void**)&Bottom_f1, alignment, size);
+    posix_memalign((void**)&Bottom_f2, alignment, size);
+    posix_memalign((void**)&Top_f0, alignment, size);
+    posix_memalign((void**)&Top_f1, alignment, size);
+    posix_memalign((void**)&Top_f2, alignment, size);
 
-    posix_memalign((void**)&a, alignment, N*sizeof(float));
+    posix_memalign((void**)&a, alignment, size);
+   
+    p0 += 0*16;
+    p1 += 25*16;
+    p2 += 50*16;
+    u0 += 11*16;
+    u1 += 36*16;
+    u2 += 61*16;
+    f0 += 22*16;
+    f1 += 47*16;
+    f2 += 8*16;
+    h0 += 33*16;
+    h1 += 58*16;
+    h2 += 19*16;
+    fp0 += 44*16;
+    fp1 += 5*16;
+    fp2 += 30*16;
+    fm0 += 55*16;
+    fm1 += 16*16;
+    fm2 += 41*16;
+    hp0 += 2*16;
+    hp1 += 27*16;
+    hp2 += 52*16;
+    hm0 += 13*16;
+    hm1 += 38*16;
+    hm2 += 63*16;
+    Left_f0 += 24*16;
+    Left_f1 += 49*16;
+    Left_f2 += 10*16;
+    Right_f0 += 35*16;
+    Right_f1 += 60*16;
+    Right_f2 += 21*16;
+    Bottom_f0 += 46*16;
+    Bottom_f1 += 7*16;
+    Bottom_f2 += 32*16;
+    Top_f0 += 57*16;
+    Top_f1 += 18*16;
+    Top_f2 += 43*16;
+    a += 4*16; 
 
     // Set up the problem - 2D dam break
     cell_index = 0;
     for (i = 0; i < NX; i++) {
-        for (j = 0; j < NY; j++) {
+    	for (j = 0; j < NY; j++) {
             if (i > 0.5*NX) {
                 p0[cell_index] = 5.0; p1[cell_index] = 0.0; p2[cell_index] = 0.0;
             } else {
@@ -89,19 +127,19 @@ void Allocate_and_Init_Memory() {
 
 
 void Free_Memory() {
-    free(p0); free(p1); free(p2);
-    free(u0); free(u1); free(u2);
-    free(f0); free(f1); free(f2);
-    free(h0); free(h1); free(h2);
-    free(fp0); free(fp1); free(fp2);
-    free(fm0); free(fm1); free(fm2);
-    free(hp0); free(hp1); free(hp2);
-    free(hm0); free(hm1); free(hm2);
-    free(a);
-    free(Left_f0); free(Left_f1); free(Left_f2); 
-    free(Right_f0); free(Right_f1); free(Right_f2); 
-    free(Bottom_f0); free(Bottom_f1); free(Bottom_f2);
-    free(Top_f0); free(Top_f1); free(Top_f2); 
+    free(p0 - 0*16); free(p1 - 25*16); free(p2 - 50*16);
+    free(u0 - 11*16); free(u1 - 36*16); free(u2 - 61*16);
+    free(f0 - 22*16); free(f1 - 47*16); free(f2 - 8*16);
+    free(h0 - 33*16); free(h1 - 58*16); free(h2 - 19*16);
+    free(fp0 - 44*16); free(fp1 - 5*16); free(fp2 - 30*16);
+    free(fm0 - 55*16); free(fm1 - 16*16); free(fm2 - 41*16);
+    free(hp0 - 2*16); free(hp1 - 27*16); free(hp2 - 52*16);
+    free(hm0 - 13*16); free(hm1 - 38*16); free(hm2 - 63*16);
+    free(a - 4*16);
+    free(Left_f0 - 24*16); free(Left_f1 - 49*16); free(Left_f2 - 10*16); 
+    free(Right_f0 - 35*16); free(Right_f1 - 60*16); free(Right_f2 - 21*16); 
+    free(Bottom_f0 - 46*16); free(Bottom_f1 - 7*16); free(Bottom_f2 - 32*16);
+    free(Top_f0 - 57*16); free(Top_f1 - 18*16); free(Top_f2 - 43*16); 
 }
 
 void Compute_U_from_P() {
