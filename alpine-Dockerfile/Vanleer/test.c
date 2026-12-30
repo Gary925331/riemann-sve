@@ -74,42 +74,42 @@ void Allocate_and_Init_Memory() {
     posix_memalign((void**)&a, alignment, size);
    
     p0 += 0*16;
-    p1 += 53*16;
-    p2 += 42*16;
-    u0 += 31*16;
-    u1 += 20*16;
-    u2 += 9*16;
-    f0 += 62*16;
-    f1 += 51*16;
-    f2 += 40*16;
-    h0 += 29*16;
-    h1 += 18*16;
-    h2 += 7*16;
-    fp0 += 60*16;
-    fp1 += 49*16;
-    fp2 += 38*16;
-    fm0 += 27*16;
-    fm1 += 16*16;
-    fm2 += 5*16;
-    hp0 += 58*16;
-    hp1 += 47*16;
-    hp2 += 36*16;
-    hm0 += 25*16;
-    hm1 += 14*16;
-    hm2 += 3*16;
-    Left_f0 += 56*16;
-    Left_f1 += 45*16;
-    Left_f2 += 34*16;
-    Right_f0 += 23*16;
-    Right_f1 += 12*16;
-    Right_f2 += 1*16;
-    Bottom_f0 += 54*16;
-    Bottom_f1 += 43*16;
+    p1 += 3*16;
+    p2 += 6*16;
+    u0 += 9*16;
+    u1 += 12*16;
+    u2 += 15*16;
+    f0 += 18*16;
+    f1 += 21*16;
+    f2 += 24*16;
+    h0 += 27*16;
+    h1 += 30*16;
+    h2 += 33*16;
+    fp0 += 36*16;
+    fp1 += 39*16;
+    fp2 += 42*16;
+    fm0 += 45*16;
+    fm1 += 48*16;
+    fm2 += 51*16;
+    hp0 += 54*16;
+    hp1 += 57*16;
+    hp2 += 60*16;
+    hm0 += 63*16;
+    hm1 += 2*16;
+    hm2 += 5*16;
+    Left_f0 += 8*16;
+    Left_f1 += 11*16;
+    Left_f2 += 14*16;
+    Right_f0 += 17*16;
+    Right_f1 += 20*16;
+    Right_f2 += 23*16;
+    Bottom_f0 += 26*16;
+    Bottom_f1 += 29*16;
     Bottom_f2 += 32*16;
-    Top_f0 += 21*16;
-    Top_f1 += 10*16;
-    Top_f2 += 63*16;
-    a += 52*16; 
+    Top_f0 += 35*16;
+    Top_f1 += 38*16;
+    Top_f2 += 41*16;
+    a += 44*16; 
 
     // Set up the problem - 2D dam break
     cell_index = 0;
@@ -127,19 +127,19 @@ void Allocate_and_Init_Memory() {
 
 
 void Free_Memory() {
-    free(p0 - 0*16); free(p1 - 53*16); free(p2 - 42*16);
-    free(u0 - 31*16); free(u1 - 20*16); free(u2 - 9*16);
-    free(f0 - 62*16); free(f1 - 51*16); free(f2 - 40*16);
-    free(h0 - 29*16); free(h1 - 18*16); free(h2 - 7*16);
-    free(fp0 - 60*16); free(fp1 - 49*16); free(fp2 - 38*16);
-    free(fm0 - 27*16); free(fm1 - 16*16); free(fm2 - 5*16);
-    free(hp0 - 58*16); free(hp1 - 47*16); free(hp2 - 36*16);
-    free(hm0 - 25*16); free(hm1 - 14*16); free(hm2 - 3*16);
-    free(a - 52*16);
-    free(Left_f0 - 56*16); free(Left_f1 - 45*16); free(Left_f2 - 34*16); 
-    free(Right_f0 - 23*16); free(Right_f1 - 12*16); free(Right_f2 - 1*16); 
-    free(Bottom_f0 - 54*16); free(Bottom_f1 - 43*16); free(Bottom_f2 - 32*16);
-    free(Top_f0 - 21*16); free(Top_f1 - 10*16); free(Top_f2 - 63*16); 
+    free(p0 - 0*16); free(p1 - 3*16); free(p2 - 6*16);
+    free(u0 - 9*16); free(u1 - 12*16); free(u2 - 15*16);
+    free(f0 - 18*16); free(f1 - 21*16); free(f2 - 24*16);
+    free(h0 - 27*16); free(h1 - 30*16); free(h2 - 33*16);
+    free(fp0 - 36*16); free(fp1 - 39*16); free(fp2 - 42*16);
+    free(fm0 - 45*16); free(fm1 - 48*16); free(fm2 - 51*16);
+    free(hp0 - 54*16); free(hp1 - 57*16); free(hp2 - 60*16);
+    free(hm0 - 63*16); free(hm1 - 2*16); free(hm2 - 5*16);
+    free(a - 44*16);
+    free(Left_f0 - 8*16); free(Left_f1 - 11*16); free(Left_f2 - 14*16); 
+    free(Right_f0 - 17*16); free(Right_f1 - 20*16); free(Right_f2 - 23*16); 
+    free(Bottom_f0 - 26*16); free(Bottom_f1 - 29*16); free(Bottom_f2 - 32*16);
+    free(Top_f0 - 35*16); free(Top_f1 - 38*16); free(Top_f2 - 41*16); 
 }
 
 void Compute_U_from_P() {
