@@ -1,0 +1,18 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 2K of event 'cpu_core/ld_blocks.address_alias/'
+# Event count (approx.): 299408982
+#
+# Overhead  Symbol                IPC   [IPC Coverage]
+# ........  ....................  ....................
+#
+    94.59%  [.] Compute_F_from_P  -      -            
+     5.41%  [.] Update_U_from_F   -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

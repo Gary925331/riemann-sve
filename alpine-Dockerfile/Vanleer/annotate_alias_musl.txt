@@ -1,0 +1,173 @@
+ Percent |	Source code & Disassembly of main_musl for cpu_core/ld_blocks.address_alias/ (5973 samples, percent: local period)
+----------------------------------------------------------------------------------------------------------------------------------
+         : 0    0x2610 <Compute_F_from_P>:
+    0.00 :   2610:        endbr64
+    0.00 :   2614:        pushq   %rbp
+    0.00 :   2615:        movq    %rsp, %rbp
+    0.00 :   2618:        pushq   %r15
+    0.00 :   261a:        pushq   %r14
+    0.00 :   261c:        pushq   %r13
+    0.00 :   261e:        pushq   %r12
+    0.00 :   2620:        pushq   %rbx
+    0.00 :   2621:        andq    $-0x20, %rsp
+    0.00 :   2625:        subq    $0x8, %rsp
+    0.00 :   2629:        movq    0x2a98(%rip), %rax  # 0x50c8 <fm0>
+    0.00 :   2630:        movq    0x2a99(%rip), %rdx  # 0x50d0 <fp2>
+    0.00 :   2637:        movq    0x2afa(%rip), %r15  # 0x5138 <p1>
+    0.00 :   263e:        movq    0x29db(%rip), %r14  # 0x5020 <signed char>
+    0.00 :   2645:        movq    %rax, (%rsp)
+    0.00 :   2649:        movq    0x2ad0(%rip), %r13  # 0x5120 <u1>
+    0.00 :   2650:        movq    0x2ab9(%rip), %r12  # 0x5110 <f0>
+    0.00 :   2657:        movq    0x2ae2(%rip), %rbx  # 0x5140 <p0>
+    0.00 :   265e:        movq    0x2aa3(%rip), %r11  # 0x5108 <f1>
+    0.00 :   2665:        movq    0x2ac4(%rip), %r10  # 0x5130 <p2>
+    0.00 :   266c:        movq    0x2a8d(%rip), %r9  # 0x5100 <f2>
+    0.00 :   2673:        movq    0x2aae(%rip), %r8  # 0x5128 <u0>
+    0.00 :   267a:        movq    0x2a5f(%rip), %rdi  # 0x50e0 <fp0>
+    0.00 :   2681:        movq    0x2a50(%rip), %rsi  # 0x50d8 <fp1>
+    0.00 :   2688:        movq    0x2a89(%rip), %rcx  # 0x5118 <u2>
+    0.00 :   268f:        movq    0x2a2a(%rip), %rax  # 0x50c0 <fm1>
+    0.00 :   2696:        movq    %rdx, -0x60(%rsp)
+    0.00 :   269b:        vbroadcastss    0xaa0(%rip), %ymm7  # 0x3144
+    0.00 :   26a4:        vbroadcastss    0xa9b(%rip), %ymm11  # 0x3148
+    0.00 :   26ad:        vbroadcastss    0xa96(%rip), %ymm15  # 0x314c
+    0.00 :   26b6:        movq    %rax, -0x8(%rsp)
+    0.00 :   26bb:        vbroadcastss    0xa8c(%rip), %ymm12  # 0x3150
+    0.00 :   26c4:        movq    0x29ed(%rip), %rax  # 0x50b8 <fm2>
+    0.00 :   26cb:        movq    %rax, -0x10(%rsp)
+    0.00 :   26d0:        movq    0x2a21(%rip), %rax  # 0x50f8 <h0>
+    0.00 :   26d7:        movq    %rax, -0x18(%rsp)
+    0.00 :   26dc:        movq    0x2a0d(%rip), %rax  # 0x50f0 <h1>
+    0.00 :   26e3:        movq    %rax, -0x20(%rsp)
+    0.00 :   26e8:        movq    0x29f9(%rip), %rax  # 0x50e8 <h2>
+    0.00 :   26ef:        movq    %rax, -0x28(%rsp)
+    0.00 :   26f4:        movq    0x29b5(%rip), %rax  # 0x50b0 <hp0>
+    0.00 :   26fb:        movq    %rax, -0x30(%rsp)
+    0.00 :   2700:        movq    0x29a1(%rip), %rax  # 0x50a8 <hp1>
+    0.00 :   2707:        movq    %rax, -0x38(%rsp)
+    0.00 :   270c:        movq    0x298d(%rip), %rax  # 0x50a0 <hp2>
+    0.00 :   2713:        movq    %rax, -0x40(%rsp)
+    0.00 :   2718:        movq    0x2979(%rip), %rax  # 0x5098 <hm0>
+    0.00 :   271f:        movq    %rax, -0x48(%rsp)
+    0.00 :   2724:        movq    0x2965(%rip), %rax  # 0x5090 <hm1>
+    0.00 :   272b:        movq    %rax, -0x50(%rsp)
+    0.00 :   2730:        movq    0x2951(%rip), %rax  # 0x5088 <hm2>
+    0.00 :   2737:        movq    %rax, -0x58(%rsp)
+    0.00 :   273c:        xorl    %eax, %eax
+    0.00 :   273e:        nop
+    0.02 :   2740:        vmovups (%r14,%rax), %ymm6
+    0.00 :   2746:        vmovups (%r13,%rax), %ymm4
+   11.32 :   274d:        vmulps  (%r10,%rax), %ymm4, %ymm10
+   14.48 :   2753:        movq    -0x60(%rsp), %rdx
+    1.81 :   2758:        vrcpps  %ymm6, %ymm1
+    0.03 :   275c:        vmovaps %ymm4, %ymm5
+    0.00 :   2760:        vmovaps %ymm4, %ymm8
+    0.05 :   2764:        vmovups %ymm4, (%r12,%rax)
+    0.10 :   276a:        vmulps  %ymm6, %ymm1, %ymm0
+    0.17 :   276e:        vmovaps %ymm10, %ymm14
+    0.40 :   2773:        vmovups %ymm10, (%r9,%rax)
+    0.67 :   2779:        vmulps  %ymm12, %ymm6, %ymm6
+    0.00 :   277e:        vmulps  %ymm0, %ymm1, %ymm0
+    0.03 :   2782:        vaddps  %ymm1, %ymm1, %ymm1
+    0.00 :   2786:        vsubps  %ymm0, %ymm1, %ymm1
+    0.08 :   278a:        vmulps  (%r15,%rax), %ymm1, %ymm2
+   11.38 :   2790:        vmulps  (%r10,%rax), %ymm1, %ymm1
+    0.44 :   2796:        vaddps  %ymm7, %ymm2, %ymm0
+    0.89 :   279a:        vaddps  0x93e(%rip), %ymm2, %ymm2  # 0x30e0
+    0.55 :   27a2:        vandps  %ymm11, %ymm0, %ymm0
+    0.72 :   27a7:        vandps  %ymm11, %ymm2, %ymm2
+    0.23 :   27ac:        vsubps  %ymm2, %ymm0, %ymm0
+    0.57 :   27b0:        vmulps  0x948(%rip), %ymm0, %ymm0  # 0x3100
+    1.96 :   27b8:        vaddps  %ymm7, %ymm0, %ymm3
+    1.22 :   27bc:        vsubps  %ymm0, %ymm15, %ymm2
+    0.67 :   27c0:        vfnmadd132ps    %ymm0, %ymm7, %ymm0
+    0.05 :   27c5:        vmulps  %ymm3, %ymm3, %ymm3
+    0.84 :   27c9:        vmulps  %ymm12, %ymm2, %ymm2
+    0.13 :   27ce:        vmulps  %ymm0, %ymm0, %ymm0
+    0.18 :   27d2:        vmulps  %ymm3, %ymm2, %ymm2
+    1.14 :   27d6:        vmovups (%rbx,%rax), %ymm3
+    3.67 :   27db:        vmulps  %ymm6, %ymm0, %ymm0
+    0.15 :   27df:        vmulps  (%r8,%rax), %ymm0, %ymm9
+   15.82 :   27e5:        vmulps  %ymm3, %ymm3, %ymm3
+    0.22 :   27e9:        vmulps  0x92f(%rip), %ymm3, %ymm3  # 0x3120
+    0.57 :   27f1:        vfmadd132ps     (%r15,%rax), %ymm3, %ymm8
+    0.28 :   27f7:        vmulps  %ymm0, %ymm4, %ymm13
+    0.08 :   27fb:        vfmadd132ps     %ymm2, %ymm9, %ymm5
+    1.51 :   2800:        vmovups %ymm8, (%r11,%rax)
+    0.45 :   2806:        vmovups %ymm5, (%rdi,%rax)
+    0.33 :   280b:        vmovaps %ymm8, %ymm5
+    0.00 :   280f:        vfmadd132ps     %ymm2, %ymm13, %ymm5
+    0.18 :   2814:        vmovups %ymm5, (%rsi,%rax)
+    0.28 :   2819:        vmovups (%rcx,%rax), %ymm5
+   12.82 :   281e:        vmulps  %ymm0, %ymm5, %ymm0
+    0.95 :   2822:        vfmadd132ps     %ymm2, %ymm0, %ymm14
+    0.87 :   2827:        vsubps  %ymm2, %ymm7, %ymm2
+    0.15 :   282b:        vfmsub231ps     %ymm4, %ymm2, %ymm9
+    0.23 :   2830:        vfmsub132ps     %ymm2, %ymm13, %ymm8
+    0.03 :   2835:        vfmsub132ps     %ymm10, %ymm0, %ymm2
+    0.27 :   283a:        vaddps  %ymm7, %ymm1, %ymm0
+    0.17 :   283e:        vaddps  0x89a(%rip), %ymm1, %ymm1  # 0x30e0
+    0.03 :   2846:        vmovups %ymm14, (%rdx,%rax)
+    0.02 :   284b:        movq    (%rsp), %rdx
+    0.42 :   284f:        vandps  %ymm11, %ymm1, %ymm1
+    0.20 :   2854:        vandps  %ymm11, %ymm0, %ymm0
+    0.20 :   2859:        vsubps  %ymm1, %ymm0, %ymm0
+    0.44 :   285d:        vmulps  0x89b(%rip), %ymm0, %ymm0  # 0x3100
+    1.00 :   2865:        vmovups %ymm9, (%rdx,%rax)
+    0.22 :   286a:        movq    -0x8(%rsp), %rdx
+    0.07 :   286f:        vmovups %ymm8, (%rdx,%rax)
+    0.07 :   2874:        movq    -0x10(%rsp), %rdx
+    0.02 :   2879:        vmovups %ymm2, (%rdx,%rax)
+    0.20 :   287e:        movq    -0x18(%rsp), %rdx
+    0.25 :   2883:        vaddps  %ymm7, %ymm0, %ymm2
+    0.30 :   2887:        vsubps  %ymm0, %ymm15, %ymm1
+    0.08 :   288b:        vfnmadd132ps    %ymm0, %ymm7, %ymm0
+    0.07 :   2890:        vmovups %ymm5, (%rdx,%rax)
+    0.32 :   2895:        movq    -0x20(%rsp), %rdx
+    0.74 :   289a:        vmulps  %ymm2, %ymm2, %ymm2
+    0.35 :   289e:        vmulps  %ymm12, %ymm1, %ymm1
+    0.27 :   28a3:        vmulps  %ymm0, %ymm0, %ymm0
+    0.25 :   28a7:        vmulps  %ymm2, %ymm1, %ymm1
+    0.27 :   28ab:        vmulps  (%r15,%rax), %ymm5, %ymm2
+    0.15 :   28b1:        vmulps  %ymm6, %ymm0, %ymm0
+    0.15 :   28b5:        vmovaps %ymm1, %ymm8
+    0.03 :   28b9:        vmovups %ymm2, (%rdx,%rax)
+    0.28 :   28be:        vfmadd231ps     (%r10,%rax), %ymm5, %ymm3
+    0.37 :   28c4:        movq    -0x28(%rsp), %rdx
+    0.12 :   28c9:        vmulps  (%r8,%rax), %ymm0, %ymm6
+    0.57 :   28cf:        vmulps  %ymm4, %ymm0, %ymm4
+    0.03 :   28d3:        vmulps  %ymm5, %ymm0, %ymm0
+    0.12 :   28d7:        vmovups %ymm3, (%rdx,%rax)
+    0.28 :   28dc:        movq    -0x30(%rsp), %rdx
+    0.20 :   28e1:        vfmadd132ps     %ymm5, %ymm6, %ymm8
+    0.40 :   28e6:        vmovups %ymm8, (%rdx,%rax)
+    0.13 :   28eb:        vmovaps %ymm2, %ymm8
+    0.00 :   28ef:        movq    -0x38(%rsp), %rdx
+    0.13 :   28f4:        vfmadd132ps     %ymm1, %ymm4, %ymm8
+    0.00 :   28f9:        vmovups %ymm8, (%rdx,%rax)
+    0.13 :   28fe:        vmovaps %ymm3, %ymm8
+    0.03 :   2902:        movq    -0x40(%rsp), %rdx
+    0.57 :   2907:        vfmadd132ps     %ymm1, %ymm0, %ymm8
+    0.12 :   290c:        vsubps  %ymm1, %ymm7, %ymm1
+    0.03 :   2910:        vfmsub132ps     %ymm1, %ymm6, %ymm5
+    0.08 :   2915:        vfmsub132ps     %ymm1, %ymm4, %ymm2
+    0.07 :   291a:        vfmsub132ps     %ymm3, %ymm0, %ymm1
+    0.00 :   291f:        vmovups %ymm8, (%rdx,%rax)
+    0.12 :   2924:        movq    -0x48(%rsp), %rdx
+    0.02 :   2929:        vmovups %ymm5, (%rdx,%rax)
+    0.30 :   292e:        movq    -0x50(%rsp), %rdx
+    0.23 :   2933:        vmovups %ymm2, (%rdx,%rax)
+    0.07 :   2938:        movq    -0x58(%rsp), %rdx
+    0.05 :   293d:        vmovups %ymm1, (%rdx,%rax)
+    0.22 :   2942:        addq    $0x20, %rax
+    0.00 :   2946:        cmpq    $0xf42400, %rax
+    0.00 :   294c:        jne     0x2740 <Compute_F_from_P+0x130>
+    0.00 :   2952:        vzeroupper
+    0.00 :   2955:        leaq    -0x28(%rbp), %rsp
+    0.00 :   2959:        popq    %rbx
+    0.00 :   295a:        popq    %r12
+    0.00 :   295c:        popq    %r13
+    0.00 :   295e:        popq    %r14
+    0.00 :   2960:        popq    %r15
+    0.00 :   2962:        popq    %rbp
+    0.00 :   2963:        retq

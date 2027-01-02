@@ -1,0 +1,37 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 36K of event 'cpu_core/cycles/u'
+# Event count (approx.): 42691257388
+#
+# Overhead  Symbol                            IPC   [IPC Coverage]
+# ........  ................................  ....................
+#
+    69.71%  [.] Update_U_from_F               -      -            
+    24.64%  [.] Compute_F_from_P              -      -            
+     5.51%  [.] Compute_P_from_U              -      -            
+     0.06%  [.] __printf_fp_buffer_1.isra.0   -      -            
+     0.02%  [.] __printf_buffer               -      -            
+     0.02%  [.] __mpn_mul_1                   -      -            
+     0.01%  [.] __mpn_divrem                  -      -            
+     0.01%  [.] hack_digit                    -      -            
+     0.01%  [.] __printf_buffer_write         -      -            
+     0.01%  [.] __printf_fp_l_buffer          -      -            
+     0.01%  [.] __memmove_avx_unaligned_erms  -      -            
+     0.01%  [.] __strlen_avx2                 -      -            
+     0.00%  [.] __strchrnul_avx2              -      -            
+     0.00%  [.] memcpy@@GLIBC_2.14@plt        -      -            
+     0.00%  [.] __mpn_rshift                  -      -            
+     0.00%  [.] __mpn_lshift                  -      -            
+     0.00%  [k] 0xffffffff9ea00ef0            -      -            
+     0.00%  [k] 0xffffffff9ea00b90            -      -            
+     0.00%  [.] __memset_avx2_unaligned_erms  -      -            
+     0.00%  [.] __wcpncpy_ifunc               -      -            
+     0.00%  [.] _dl_lookup_symbol_x           -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
